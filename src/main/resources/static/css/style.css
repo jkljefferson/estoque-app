@@ -1,0 +1,519 @@
+/* =========================================================
+   Controle de Estoque — identidade visual "etiqueta de armazém"
+   Paleta escura, tipografia condensada industrial + monoespaçada
+   para números, cartões de item em formato de etiqueta pendurada.
+   ========================================================= */
+
+:root {
+    --ink: #12181f;
+    --panel: #1a222b;
+    --panel-raised: #212b35;
+    --line: #2e3944;
+    --paper: #ece7da;
+    --text-primary: #ece7da;
+    --text-muted: #8b96a3;
+    --amber: #f0a62e;
+    --amber-dim: #c98a22;
+    --green: #4fae7a;
+    --red: #e2584b;
+
+    --font-display: 'Oswald', sans-serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+
+    --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ink);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+}
+
+body {
+    background-image:
+        radial-gradient(circle at 15% 0%, rgba(240, 166, 46, 0.06), transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(79, 174, 122, 0.05), transparent 35%);
+    min-height: 100vh;
+}
+
+button, input, select {
+    font-family: inherit;
+    color: inherit;
+}
+
+/* ---------- Topbar ---------- */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding: 22px 40px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--panel), var(--ink));
+}
+
+.topbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-right: auto;
+}
+
+.topbar__mark {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: var(--amber);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.topbar__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    font-size: 22px;
+    text-transform: uppercase;
+}
+
+.topbar__subtitle {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+.topbar__stats {
+    display: flex;
+    gap: 28px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.stat__value {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--amber);
+}
+
+.stat__label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- Botões ---------- */
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: scale(0.97); }
+
+.btn--amber {
+    background: var(--amber);
+    color: #1c1204;
+}
+
+.btn--block { width: 100%; }
+
+.btn--ghost {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text-primary);
+}
+
+.btn--icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    background: var(--panel-raised);
+    border: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    line-height: 1;
+}
+
+.btn--danger { color: var(--red); }
+
+/* ---------- Alertas ---------- */
+
+.alerts {
+    margin: 20px 40px 0;
+    padding: 14px 18px;
+    border: 1px solid rgba(226, 88, 75, 0.4);
+    background: rgba(226, 88, 75, 0.08);
+    border-radius: var(--radius);
+}
+
+.alerts__title {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: 13px;
+    color: var(--red);
+    margin-bottom: 6px;
+}
+
+.alerts__list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.alerts__list li { margin: 2px 0; }
+
+/* ---------- Toolbar ---------- */
+
+.content {
+    padding: 28px 40px 60px;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px;
+}
+
+.tab {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tab.is-active {
+    background: var(--amber);
+    color: #1c1204;
+}
+
+.search {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 14px;
+    min-width: 220px;
+    font-size: 13.5px;
+    color: var(--text-primary);
+}
+
+.search::placeholder { color: var(--text-muted); }
+
+/* ---------- Grade de itens ---------- */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+
+.empty__hint { font-size: 13px; }
+
+/* Cartão em formato de etiqueta de prateleira, com "furo" no topo e
+   uma linha pontilhada separando cabeçalho do corpo — o elemento
+   assinatura do design. */
+.card {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 1px solid var(--line);
+}
+
+.card.is-low { border-color: rgba(226, 88, 75, 0.45); }
+.card.is-promo { border-color: rgba(240, 166, 46, 0.5); }
+
+.card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--line);
+}
+
+.card__name {
+    font-family: var(--font-display);
+    font-size: 17px;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin: 0 0 4px;
+}
+
+.card__category {
+    display: inline-block;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px 8px;
+}
+
+.card__sku {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.card__price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.card__price-final {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--amber);
+}
+
+.card__price-original {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.card__badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    background: rgba(240, 166, 46, 0.15);
+    color: var(--amber);
+    border-radius: 999px;
+    padding: 2px 8px;
+    text-transform: uppercase;
+}
+
+.card__stock {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card__stock-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+.card__stock-row strong {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+}
+
+.card__stock-bar {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--panel-raised);
+    overflow: hidden;
+}
+
+.card__stock-bar-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 999px;
+}
+
+.card.is-low .card__stock-bar-fill { background: var(--red); }
+
+.card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--panel-raised);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 6px;
+}
+
+.qty-control__value {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    min-width: 18px;
+    text-align: center;
+}
+
+.card__actions {
+    display: flex;
+    gap: 6px;
+}
+
+.card__fornecedor {
+    font-size: 11.5px;
+    color: var(--text-muted);
+}
+
+/* ---------- Painel lateral (drawer) ---------- */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 13, 17, 0.6);
+    z-index: 10;
+}
+
+.drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: min(400px, 92vw);
+    background: var(--panel);
+    border-left: 1px solid var(--line);
+    z-index: 20;
+    padding: 26px 26px 30px;
+    overflow-y: auto;
+    box-shadow: -20px 0 40px rgba(0, 0, 0, 0.35);
+}
+
+.drawer__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.drawer__header h2 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 18px;
+    margin: 0;
+}
+
+.drawer__close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+.field em { color: var(--text-muted); font-style: normal; opacity: 0.7; }
+
+.field input,
+.field select {
+    background: var(--panel-raised);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.field input::placeholder { color: #5a6572; }
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form__error {
+    color: var(--red);
+    font-size: 12.5px;
+    margin: -6px 0 0;
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 720px) {
+    .topbar { padding: 18px 20px; }
+    .content { padding: 22px 20px 50px; }
+    .topbar__stats { gap: 16px; }
+    .alerts { margin: 16px 20px 0; }
+}
